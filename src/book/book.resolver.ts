@@ -10,6 +10,7 @@ import { BooksService } from './book.service';
 import { inputBookDto } from './dto/inputBook.dto';
 import { UpdateBookDto } from './dto/updateBook.dto';
 import { BookEntity } from './database/book.entity';
+import { MessageDto } from './dto/message.dto';
 
 // @Resolver('Book')
 // export class BookResolver {
@@ -86,7 +87,7 @@ export class BookResolver {
   ) {
     return this.bookService.updateBook(id, update);
   }
-  @Mutation(() => Boolean)
+  @Mutation(() => MessageDto)
   async deleteBook(@Args('id') id: number) {
     return this.bookService.deletebook(id);
   }

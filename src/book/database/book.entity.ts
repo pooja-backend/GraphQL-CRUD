@@ -15,6 +15,6 @@ export class BookEntity{
   @Field(() => Number)
   @Column()
   price: number;
-
+ 
 
 }

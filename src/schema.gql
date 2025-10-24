@@ -14,9 +14,13 @@ type BookEntity {
   title: String!
 }
 
+type MessageDto {
+  message: String!
+}
+
 type Mutation {
   createBook(input: inputBookDto!): Book!
-  deleteBook(id: Float!): Boolean!
+  deleteBook(id: Float!): MessageDto!
   updateBook(id: Float!, input: UpdateBookDto!): BookEntity!
 }
 

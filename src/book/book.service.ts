@@ -7,6 +7,7 @@ import { inputBookDto } from './dto/inputBook.dto';
 import { UpdateBookDto } from './dto/updateBook.dto';
 import { NotFoundError } from 'rxjs';
 import { Context } from '@nestjs/graphql';
+import { MessageDto } from './dto/message.dto';
 
 @Injectable()
 export class BooksService {
@@ -45,10 +46,10 @@ export class BooksService {
   async deletebook(id: number) {
     const book = await this.booksrepo.findOne({ where: { id } });
     if (!book) {
-      throw new NotFoundException('Book not found');
+      return {message:"Book not found!!"}
     }
     await this.booksrepo.delete(id);
-    return true;
+    return {message:"Book deleted succeessfully"}
   }
   // Find All
   async findAll() {
@@ -56,11 +57,11 @@ export class BooksService {
     return books;
   }
   // Find by Id
-  async findById(id:number){
-    const book=await this.booksrepo.findOne({where:{id},});
-    if(!book){
-      throw new NotFoundException('Book not found!!')
+  async findById(id: number) {
+    const book = await this.booksrepo.findOne({ where: { id } });
+    if (!book) {
+      throw new NotFoundException('Book not found!!');
     }
-    return book
+    return book;
   }
 }

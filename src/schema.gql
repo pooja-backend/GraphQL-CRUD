@@ -1,0 +1,36 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Book {
+  id: Int!
+  price: Int!
+  title: String!
+}
+
+type BookEntity {
+  id: Int!
+  price: Float!
+  title: String!
+}
+
+type Mutation {
+  createBook(input: inputBookDto!): Book!
+  deleteBook(id: Float!): Boolean!
+  updateBook(id: Float!, input: UpdateBookDto!): BookEntity!
+}
+
+type Query {
+  Allbooks: [BookEntity!]!
+  getbook(id: Float!): BookEntity!
+}
+
+input UpdateBookDto {
+  price: Float
+  title: String
+}
+
+input inputBookDto {
+  price: Float!
+  title: String!
+}

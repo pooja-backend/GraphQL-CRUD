@@ -11,7 +11,7 @@ import { Context } from '@nestjs/graphql';
 @Injectable()
 export class BooksService {
   @InjectRepository(BookEntity)
-  private readonly booksrepo: Repository<Book>;
+  private readonly booksrepo: Repository<BookEntity>;
 
   // createBook
   async createBook(input: inputBookDto) {

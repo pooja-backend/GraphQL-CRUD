@@ -15,11 +15,12 @@ import { join } from 'path';
        autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
        sortSchema:true,
       playground:true,
-      context:({req})=>{
-        const token=req.headers.authorization || " ";
-        const user=token?{id:1,name:"Pooja"}:null
-        return {user}
-      }
+      // context:({req})=>{
+      //   const token=req.headers.authorization || " ";
+      //   const user=token?{id:1,name:"Pooja"}:null
+      //   return {user}
+       
+      // }
       // typePaths:["./**/*.graphql"]
     }),
     TypeOrmModule.forRoot({
@@ -30,7 +31,6 @@ import { join } from 'path';
       password:'12345_admin',
       database:'book_db',
       entities:[BookEntity],
-  
       synchronize:true,
     }),
     BookModule

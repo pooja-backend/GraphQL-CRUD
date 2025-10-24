@@ -91,7 +91,7 @@ export class BookResolver {
     return this.bookService.deletebook(id);
   }
   @Query(() => [BookEntity])
-  Allbooks(@Context()ctx:any) {
+  Allbooks() {
     return this.bookService.findAll();
   }
   @Query(()=>BookEntity)
